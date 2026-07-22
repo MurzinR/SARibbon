@@ -8,7 +8,11 @@ build-backend = "scikit_build_core.build"
 
 [project]
 name = "PySideSARibbon"
-version = "2.8.0"
+# Track the SARibbon core version (see SARIBBON_VERSION in ../CMakeLists.txt),
+# with a PEP 440 local segment naming the PySide6 the wheel is linked against:
+# the binary ABI is tied to that Qt, and the same core rebuilt for another
+# PySide6 must not collide on version. Bump both parts when either changes.
+version = "2.9.2+pyside6.10.3"
 description = "Python bindings for SARibbon - a Qt Ribbon UI framework (PySide6)"
 license = "MIT"
 requires-python = ">=3.10"
